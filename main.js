@@ -24,7 +24,7 @@ const PROJECTS = {
       afbeelding: "assets/Images/Work/SuperRebound.jpg",
       type: "embed",
       embedUrl: "https://bandcamp.com/EmbeddedPlayer/album=3797353893/size=large/bgcol=ffffff/linkcol=de270f/artwork=none/transparent=true/",
-      beschrijving: "Recording for 30,000 Monkies’ LP"
+      beschrijving: "Co-recording for 30,000 Monkies."
     },
     {
       id: "BurgerS1",
