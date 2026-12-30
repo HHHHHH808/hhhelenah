@@ -17,6 +17,16 @@ const PROJECTS = {
       beschrijving: "Mixing & Co-Production for De Kloe’s debut LP"
     },
     {
+      id: "SuperRebound",
+      titel: "30,000 Monkies - Super Rebound",
+      datum: "2026-09",
+      categorieen: ["recording"],
+      afbeelding: "assets/Images/Work/SuperRebound.jpg",
+      type: "embed",
+      embedUrl: "https://bandcamp.com/EmbeddedPlayer/album=3797353893/size=large/bgcol=ffffff/linkcol=de270f/artwork=none/transparent=true/",
+      beschrijving: "Recording for 30,000 Monkies’ LP"
+    },
+    {
       id: "BurgerS1",
       titel: "Burger Service",
       datum: "2026-02",
