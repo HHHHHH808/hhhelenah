@@ -1582,5 +1582,6 @@ label .checkmark:after {
   cursor: pointer;
   border: 1px solid var(--accent-color);
 }
+img.floater { aspect-ratio: auto; height: auto; }
 .floater { transition: scale 0.35s ease; }
 .floater.is-held { z-index: 1; scale: 3.8; }

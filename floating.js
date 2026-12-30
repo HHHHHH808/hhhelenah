@@ -1,13 +1,15 @@
-// Zwevende video's op de "life"-pagina: ze dwarrelen rond als een plastic zakje
+// Zwevende video's en foto's op de "life"-pagina: ze dwarrelen rond als een plastic zakje
 // in de wind. Hover (of tik) = stilstaan met geluid.
 (function () {
-  // Video toevoegen: zet het mp4-bestand in assets/Videos/life/ en voeg de naam
+  // Video of foto toevoegen: zet het mp4- of jpg-bestand in assets/Videos/life/ en voeg de naam
   // hieronder toe. Weghalen: de naam uit de lijst schrappen.
   var VIDEOS = [
     'float-1.mp4',
     'float-2.mp4',
     'float-3.mp4',
-    'float-4.mp4'
+    'float-4.mp4',
+    'foto-1.jpg',
+    'foto-2.jpg'
   ];
   var layer = document.createElement('div');
   layer.className = 'floaters';
@@ -16,12 +18,17 @@
   var floaters = [];
   VIDEOS.forEach(function (name) {
     var path = 'assets/Videos/life/' + name;
-    var v = document.createElement('video');
+    var isFoto = !/\.mp4$/i.test(name);
+    var v = document.createElement(isFoto ? 'img' : 'video');
     v.className = 'floater';
-    v.muted = v.loop = v.playsInline = true;
-    v.setAttribute('playsinline', '');
-    v.preload = 'none';
-    v.poster = path.replace(/\.mp4$/i, '.jpg');   // optioneel stilstaand beeld
+    if (isFoto) {
+      v.alt = '';
+    } else {
+      v.muted = v.loop = v.playsInline = true;
+      v.setAttribute('playsinline', '');
+      v.preload = 'none';
+      v.poster = path.replace(/\.mp4$/i, '.jpg');   // optioneel stilstaand beeld
+    }
     v.dataset.src = path;
     layer.appendChild(v);
     floaters.push({
@@ -38,6 +45,7 @@
     // Vergroten naar binnen toe, zodat de video niet buiten beeld groeit.
     f.el.style.transformOrigin = (f.x * 100) + '% ' + (f.y * 100) + '%';
     f.el.classList.add('is-held');
+    if (f.el.tagName !== 'VIDEO') return;   // foto's: enkel stilstaan en vergroten
     f.el.muted = false;
     // Sommige browsers weigeren geluid vóór de eerste klik: dan stil verder spelen.
     f.el.play().catch(function () { f.el.muted = true; f.el.play().catch(function () {}); });
@@ -47,13 +55,16 @@
     f.el.classList.remove('is-held');
     f.el.muted = true;
   }
+  function play(f) {
+    if (f.el.play) f.el.play().catch(function () {});
+  }
 
   floaters.forEach(function (f) {
     f.el.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hold(f); });
     f.el.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') release(f); });
     f.el.addEventListener('click', function (e) {
       e.stopPropagation();
-      if (f.held && !f.el.muted && !window.matchMedia('(hover: hover)').matches) release(f);
+      if (f.held && !window.matchMedia('(hover: hover)').matches) release(f);
       else hold(f);
     });
   });
@@ -65,10 +76,10 @@
     floaters.forEach(function (f) {
       if (on) {
         if (!f.el.src) f.el.src = f.el.dataset.src;   // pas laden als "life" open is
-        f.el.play().catch(function () {});
+        play(f);
       } else {
         release(f);
-        f.el.pause();
+        if (f.el.pause) f.el.pause();
       }
     });
   }
